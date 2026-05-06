@@ -10,7 +10,7 @@ const initDb = (callback) => {
         console.log('Database is already initialized!');
         return callback(null, database);
     }
-    MongoClient.connect(process.env.MONGO_URL, {family: 4})
+    MongoClient.connect(process.env.MONGO_URL)
         .then((client) => {
             database = client.db();
             callback(null, database);
